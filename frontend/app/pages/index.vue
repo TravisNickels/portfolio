@@ -10,6 +10,10 @@ const skills = [
   },
   { group: 'Frontend & Mobile', items: ['Vue 3 / Nuxt', 'TypeScript', 'React Native', 'Expo'] },
   { group: 'ML & Data', items: ['Python', 'YOLOv8', 'TensorFlow Lite', 'Computer vision', 'Training pipelines'] },
+  {
+    group: 'Generative AI',
+    items: ['Claude Code', 'Agentic workflows', 'Prompt & context design', 'Subagents', 'LLM evals', 'Human-in-the-loop guardrails'],
+  },
   { group: 'Cloud & Infrastructure', items: ['PostgreSQL / SQL', 'Supabase', 'CI/CD', 'Observability', 'BDD'] },
 ]
 
