@@ -28,7 +28,7 @@ const site = 'https://travisnickels.github.io/portfolio'
 
 // Social platforms cache preview images by URL, so replacing the card means
 // a new filename rather than overwriting the old one.
-const ogImage = `${site}/og-technology-leader-2026.png`
+const ogImage = `${site}/og-technology-leader-2026-v2.png`
 const ogImageAlt = 'Travis Nickels, technology leader. I turn ambiguous problems into products that ship.'
 
 useSeoMeta({
