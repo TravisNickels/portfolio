@@ -49,3 +49,10 @@ File: `2026-12-10-three-directions.html`
   page's written sections (overview, architecture, approach, outcome,
   artifacts) are gone; their facts are in the new page. Not chosen: The
   Request, Before & After. Approved 2026-12-10; the mockup was deleted then.
+- **Fixed 2026-12-11:** the arrows had no room. The gap between columns was
+  narrower than an arrowhead, so each arrow landed on the corner of its line
+  and the steps read as boxes pushed together. Now each step leaves from its
+  bottom, drops into the next band and runs across into the next step. A
+  send-back to the band above enters at the step's right, and the columns are
+  wider. The drawing now shows from 1280px up, where its smallest words stay
+  readable; below that it's the list.

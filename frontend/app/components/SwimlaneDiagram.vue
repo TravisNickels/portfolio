@@ -4,7 +4,8 @@
 // path (solid accent); a step that can send the work back has a dashed red
 // line to where it goes (the practice's diagram rule: red for a loop back).
 // One step can also drop to an aside, such as a return, in a band of its own.
-// Drawn from 1024px up; below that, the same steps as a list.
+// Drawn from 1280px up, where its smallest words stay readable; below that,
+// the same steps as a list.
 
 interface Swimlane {
   /** What the drawing shows, for anyone who can't see it. */
@@ -20,40 +21,45 @@ interface Swimlane {
 
 const props = defineProps<{ swimlane: Swimlane }>()
 
-// The drawing's grid, in viewBox units.
+// The drawing's grid, in viewBox units. Columns leave a clear gap between
+// steps, wider than an arrowhead, so every arrow reads as one.
 const TOP = 30 // room above the bands for a line back to the start
-const LANE = 80
+const LANE = 86
 const NODE_W = 122
 const NODE_H = 46
-const COL = 134
-const X0 = 78 // the first step's centre
+const COL = 154
+const X0 = 96 // the first step's centre, leaving a lead-in arrow
 
 const cx = (i: number) => X0 + i * COL
 const top = (lane: number) => TOP + lane * LANE
-const mid = (lane: number) => top(lane) + 46
+const mid = (lane: number) => top(lane) + 52 // below the band's name
 const laneOf = (i: number) => props.swimlane.steps[i]!.lane
 
 const width = computed(() => cx(props.swimlane.steps.length - 1) + NODE_W / 2 + 10)
 const height = computed(() => TOP + props.swimlane.lanes.length * LANE)
 
-/** The normal path: into the first step, then from each step to the next. */
+/**
+ * The normal path: into the first step, then from each step to the next. In
+ * the same band it runs straight across; to another band it leaves the step's
+ * bottom, drops into that band and runs across into the next step.
+ */
 const paths = computed(() => {
   const s = props.swimlane.steps
   const out = [`M2 ${mid(s[0]!.lane)}H${cx(0) - NODE_W / 2 - 2}`]
   for (let i = 0; i < s.length - 1; i++) {
     const a = s[i]!.lane
     const b = s[i + 1]!.lane
-    const x0 = cx(i) + NODE_W / 2
     const x1 = cx(i + 1) - NODE_W / 2 - 2
-    out.push(a === b ? `M${x0} ${mid(a)}H${x1}` : `M${x0} ${mid(a)}H${x0 + (COL - NODE_W) / 2}V${mid(b)}H${x1}`)
+    out.push(a === b ? `M${cx(i) + NODE_W / 2} ${mid(a)}H${x1}` : `M${cx(i)} ${mid(a) + NODE_H / 2}V${mid(b)}H${x1}`)
   }
   return out
 })
 
 /**
  * The lines back. To the band just above, the line runs along the top of the
- * step's own band; further back, it runs above every band and comes down into
- * the step from above. To the aside, it drops straight down.
+ * step's own band and comes up into the right of the step, clear of the normal
+ * path leaving its bottom; further back, it runs above every band and comes
+ * down into the step from above. To the aside, it drops straight down.
  */
 const backs = computed(() =>
   props.swimlane.backs.map((b) => {
@@ -68,8 +74,9 @@ const backs = computed(() =>
     const to = laneOf(b.to)
     if (to === from - 1) {
       const y = top(from)
+      const entry = cx(b.to) + NODE_W / 2 - 20
       return {
-        d: `M${x} ${mid(from) - NODE_H / 2}V${y}H${cx(b.to)}V${mid(to) + NODE_H / 2 + 2}`,
+        d: `M${x} ${mid(from) - NODE_H / 2}V${y}H${entry}V${mid(to) + NODE_H / 2 + 2}`,
         label: b.label,
         lx: cx(b.to) + NODE_W / 2 + 14,
         ly: y - 5,
@@ -105,16 +112,16 @@ const saysFrom = (i: number) => props.swimlane.backs.filter((b) => b.from === i)
     </p>
 
     <svg
-      class="mt-4 hidden h-auto w-full lg:block"
+      class="mt-4 hidden h-auto w-full xl:block"
       :viewBox="`0 0 ${width} ${height}`"
       role="img"
       :aria-label="swimlane.description"
     >
       <defs>
-        <marker id="sl-go" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <marker id="sl-go" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
           <path class="sl-head-go" d="M0 0 10 5 0 10z" />
         </marker>
-        <marker id="sl-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <marker id="sl-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
           <path class="sl-head-back" d="M0 0 10 5 0 10z" />
         </marker>
       </defs>
@@ -151,7 +158,7 @@ const saysFrom = (i: number) => props.swimlane.backs.filter((b) => b.from === i)
     </svg>
 
     <!-- Narrow screens: the same steps, in order, each with who handles it. -->
-    <ol class="mt-4 space-y-2.5 lg:hidden">
+    <ol class="mt-4 space-y-2.5 xl:hidden">
       <li v-for="(s, i) in swimlane.steps" :key="i" class="grid grid-cols-[92px_minmax(0,1fr)] gap-3">
         <span class="pt-1 font-mono text-[11px] leading-snug tracking-[0.12em] text-muted uppercase">{{ swimlane.lanes[s.lane]?.name }}</span>
         <span class="step-line pl-3">
