@@ -30,6 +30,16 @@
      opacity over a near-white ground reads as grey haze rather than light,
      so glows use a brighter amber than the accent does. */
   --color-glow: #f59e0b;
+
+  /* Owners: who does a step in a process picture. The person accountable
+     is the accent; the AI and plain code each get one hue of their own,
+     used for icons, dots and tints, never for body text. */
+  --color-ai: #4338ca;
+  --color-code: #047857;
+
+  /* Sent back: the line in a process picture where the work goes back a
+     step. Never for body text. */
+  --color-back: #b91c1c;
 }
 
 .dark {
@@ -45,6 +55,11 @@
   --color-accent: #fcd34d;
   --color-secondary: #a8a29e;
   --color-glow: #fcd34d;
+
+  --color-ai: #a5b4fc;
+  --color-code: #6ee7b7;
+
+  --color-back: #f87171;
 }
 /* =========================================================================
    PALETTE:END

@@ -3,28 +3,33 @@
   "title": "On-Device Computer Vision Platform",
   "tagline": "Client confidential · Concept to working product in under a month",
   "description": "Built a cross-platform mobile application with a complete on-device machine learning pipeline for image-based analysis. Trained a custom object detection model, exported it to run entirely on the device, and integrated it into a guided capture workflow: no server, no per-use compute cost, and no user data leaving the phone.",
-  "overview": "Built a cross-platform mobile application with a complete on-device machine learning pipeline for image-based analysis. Trained a custom object detection model, exported it to run entirely on the device, and integrated it into a guided capture workflow: no server, no per-use compute cost, and no user data leaving the phone.",
-  "architectureSummary": "The mobile client is offline-first: capture, inference, and storage all happen locally on the device, with cloud sync layered on top rather than required. The detection model was trained in Python and exported to a mobile inference runtime so it ships inside the app binary and needs no network call to run. Model parameters are read from remotely managed configuration, so tuning behavior for the entire user base does not require an app release.",
-  "decisions": [
-    {
-      "title": "On-device inference over cloud",
-      "text": "Holds infrastructure cost near-flat as usage scales, rather than growing linearly with adoption."
-    },
-    {
-      "title": "Offline-first data layer",
-      "text": "The product works with no connectivity; cloud sync is an enhancement, not a dependency."
-    },
-    {
-      "title": "Remotely tunable configuration",
-      "text": "Domain experts can adjust model parameters for the entire user base without shipping an app release."
-    },
-    {
-      "title": "Buy vs. build discipline",
-      "text": "Used off-the-shelf training and export tooling with an existing public dataset rather than building any of it, so engineering time went to the inference pipeline and the app. I also flagged early that the dataset's non-commercial license would have to be replaced before launch."
-    }
-  ],
-  "technicalApproach": [],
-  "outcome": "Concept to a working product in under a month, with an infrastructure bill that does not grow with adoption. Also delivered the market and competitive analysis that accompanied the technical work at the executive level.",
+  "deviceStory": {
+    "kind": "Mobile app · Client confidential",
+    "hook": "A phone app that finds what it's trained to look for in a photo. The model runs on the phone itself, so it needs no server and costs nothing per scan.",
+    "stats": [
+      { "value": "< 1 month", "label": "from concept to a working product" },
+      { "value": "$0", "label": "compute cost per scan" },
+      { "value": "0", "label": "app releases needed to retune the model" },
+      { "value": "Offline", "label": "works with no connection" }
+    ],
+    "device": "On the phone",
+    "cloud": { "name": "In the cloud", "note": "optional", "link": "when online" },
+    "steps": [
+      { "name": "Capture", "icon": "i-lucide-camera", "text": "The app guides you to take the photo.", "at": "device" },
+      { "name": "Detect", "icon": "i-lucide-scan-search", "text": "The model finds what it's looking for.", "at": "device" },
+      { "name": "Save", "icon": "i-lucide-save", "text": "Results are saved on the phone.", "at": "device" },
+      { "name": "Sync", "icon": "i-lucide-cloud-upload", "text": "Copies to the cloud when there's a connection.", "at": "cloud" },
+      { "name": "Tune", "icon": "i-lucide-sliders-horizontal", "text": "Experts change the model's settings for everyone, without a new release.", "at": "cloud" }
+    ],
+    "choicesTitle": "Four choices that shaped it",
+    "choices": [
+      { "icon": "i-lucide-smartphone", "title": "On the phone, not the cloud", "text": "Cost stays near flat as use grows." },
+      { "icon": "i-lucide-wifi-off", "title": "Works offline", "text": "Syncing is a bonus, not a requirement." },
+      { "icon": "i-lucide-sliders-horizontal", "title": "Tunable without a release", "text": "Experts adjust the model for every user at once." },
+      { "icon": "i-lucide-package", "title": "Bought what was already solved", "text": "Off-the-shelf training tools and a public dataset, its non-commercial license flagged for replacement before launch." }
+    ],
+    "outcome": "A working product in under a month, with an infrastructure bill that doesn't grow with adoption, delivered with the market and competitive analysis for the executives."
+  },
   "stack": [
     "React Native",
     "TypeScript",
@@ -32,8 +37,5 @@
     "Computer Vision",
     "TensorFlow Lite",
     "PostgreSQL"
-  ],
-  "diagram": "",
-  "mermaidDiagram": "",
-  "artifacts": []
+  ]
 }

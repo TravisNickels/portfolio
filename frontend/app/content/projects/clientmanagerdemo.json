@@ -1,17 +1,311 @@
 {
   "slug": "clientmanagerdemo",
-  "title": "ClientManagerDemo",
+  "title": "Client Manager Demo",
   "tagline": "Reference implementation · Distributed system patterns, not a shipped product",
   "description": "A reference implementation built to demonstrate distributed system patterns. ClientManagerDemo shows how a small system can behave like a real distributed workflow. The focus is on message flow, clear boundaries, and being able to see what the system is doing at each step. Commands, events, and processing responsibilities are kept separate, and the design highlights patterns that make larger systems predictable like context propagation, consistent routing, fault isolation, and real-time state updates pushed to the UI. It’s a simple project, but it demonstrates the kind of structure that keeps production systems reliable.",
-  "overview": "ClientManagerDemo models a small distributed workflow using .NET 9, RabbitMQ, PostgreSQL, and Vue 3. It demonstrates separation between command handling and the write model, reliable messaging patterns, and real-time UI updates via SignalR.",
-  "architectureSummary": "Synchronous reads via the API, asynchronous writes via RabbitMQ and a worker service. Messages are enriched with correlation and causation IDs, and middleware pipelines handle validation, context, and routing.",
-  "technicalApproach": [
-    "Command → Queue → Worker → Database → Event → UI (SignalR)",
-    "Publish/Consume middleware pipelines with consistent message envelopes",
-    "Unit, integration, and worker-focused tests to separate concerns",
-    "Docker Compose environment for local runs with health checks"
-  ],
-  "outcome": "A compact, production-like demo that illustrates reliable async patterns and real-time updates. The code is used as a teaching and onboarding reference for distributed design patterns.",
+  "flowStory": {
+    "kind": "Practice project · Not a shipped product",
+    "hook": "A small app I built to prove I could make a distributed system work right. A change goes through a queue to a background worker, and every open screen updates itself when it's done.",
+    "stats": [
+      {
+        "value": "426",
+        "label": "commits in ten weeks"
+      },
+      {
+        "value": "5",
+        "label": "services, each started once the ones it needs are healthy"
+      },
+      {
+        "value": "42",
+        "label": "tests, split by service"
+      },
+      {
+        "value": "1",
+        "label": "trace ID follows each change from the API to the live update"
+      }
+    ],
+    "flowTitle": "How a change moves",
+    "flowLead": "Save a client on one screen, and every other open screen updates itself. Underneath, the trip it takes in between.",
+    "screens": {
+      "description": "The app in two browser windows. In the first, a new client, Jane Doe, is being created. In the second, a notice says Jane Doe updated, and she appears at the top of the client list. Between them, the change goes to the API, which answers at once, then through the RabbitMQ queue to a worker that saves it to PostgreSQL, then back through the queue to the API, which tells every screen over SignalR. The same trace ID rides on both messages.",
+      "app": "Client Management Demo",
+      "listTitle": "Clients",
+      "rows": [
+        "Marco Ruiz",
+        "Priya Shah"
+      ],
+      "active": "Active",
+      "form": {
+        "title": "Create New Client",
+        "fields": [
+          {
+            "label": "First Name",
+            "value": "Jane"
+          },
+          {
+            "label": "Last Name",
+            "value": "Doe"
+          },
+          {
+            "label": "Email",
+            "value": "jane@example.com"
+          }
+        ],
+        "button": "Create Client"
+      },
+      "saved": "Jane Doe",
+      "toast": "Jane Doe updated [SignalR]",
+      "from": {
+        "label": "Your screen",
+        "caption": "You save a client. The API checks it and answers at once: accepted."
+      },
+      "to": {
+        "label": "Every other open screen",
+        "caption": "A notice pops up, and the screen reads the list again, straight from the database."
+      },
+      "wait": "You wait for this",
+      "background": "In the background",
+      "stops": [
+        {
+          "name": "API",
+          "tech": ".NET 9"
+        },
+        {
+          "name": "Queue",
+          "tech": "RabbitMQ"
+        },
+        {
+          "name": "Worker",
+          "tech": "saves to PostgreSQL"
+        },
+        {
+          "name": "Queue",
+          "tech": "RabbitMQ"
+        },
+        {
+          "name": "API",
+          "tech": "SignalR, to every screen"
+        }
+      ],
+      "messages": [
+        "CreateClient",
+        "ClientCreated"
+      ],
+      "traceId": "7f3a…c21e"
+    },
+    "traceNote": "The same trace ID rides on every message, and every service logs it, so one change can be followed from end to end. (7f3a…c21e is an example.)",
+    "closeUps": {
+      "title": "Up close",
+      "lead": "The same trip, one part at a time.",
+      "queue": {
+        "where": "At the queue",
+        "title": "Nothing gets lost",
+        "body": "RabbitMQ keeps each change on disk until the worker has saved it. If a save fails, the change goes back in line to be tried again.",
+        "queueLabel": "Queue",
+        "workerLabel": "Worker",
+        "states": {
+          "stopped": "stopped",
+          "running": "saving"
+        },
+        "frames": [
+          {
+            "label": "The worker stops",
+            "caption": "You can still save. The API answers as usual.",
+            "waiting": 1,
+            "worker": "stopped"
+          },
+          {
+            "label": "Saves wait in line",
+            "caption": "Each change waits in the queue, kept on disk.",
+            "waiting": 3,
+            "worker": "stopped"
+          },
+          {
+            "label": "The worker comes back",
+            "caption": "It works through the line, and a change leaves only once it's saved.",
+            "waiting": 1,
+            "worker": "running"
+          }
+        ]
+      },
+      "pipelines": {
+        "where": "In the API and the worker",
+        "title": "Two pipelines I wrote",
+        "body": "Every message passes through a short line of steps, each a small class of its own. A new rule is one more step, and the others don't change.",
+        "rows": [
+          {
+            "label": "Going out, in the API",
+            "when": "While you wait",
+            "background": false,
+            "message": "CreateClient",
+            "steps": [
+              "Check the fields",
+              "Give it an ID",
+              "Wrap it with its trace ID",
+              "Send it; RabbitMQ confirms"
+            ],
+            "end": "Into the queue",
+            "endIcon": "i-lucide-inbox"
+          },
+          {
+            "label": "Coming in, in the worker",
+            "when": "In the background",
+            "background": true,
+            "message": "CreateClient",
+            "steps": [
+              "Open the envelope",
+              "Look up its type",
+              "Read the message",
+              "Pick up its trace ID"
+            ],
+            "end": "Save the client",
+            "endIcon": "i-lucide-database"
+          }
+        ]
+      },
+      "startup": {
+        "where": "At start-up",
+        "title": "Starting in order",
+        "body": "Docker starts the five services in four steps. Each waits until the ones it needs report healthy, so nothing talks to a database or a queue that isn't ready.",
+        "stepLabel": "Step",
+        "firstLabel": "Start first",
+        "waitsLabel": "Waits for",
+        "steps": [
+          {
+            "services": [
+              {
+                "name": "PostgreSQL",
+                "check": "accepts connections"
+              },
+              {
+                "name": "RabbitMQ",
+                "check": "answers a ping"
+              }
+            ]
+          },
+          {
+            "services": [
+              {
+                "name": "Worker",
+                "check": "listening to its queue"
+              }
+            ],
+            "waitsFor": "the database and the queue"
+          },
+          {
+            "services": [
+              {
+                "name": "API",
+                "check": "answers on /health"
+              }
+            ],
+            "waitsFor": "the database, the queue and the worker"
+          },
+          {
+            "services": [
+              {
+                "name": "Screen"
+              }
+            ],
+            "waitsFor": "the API"
+          }
+        ]
+      },
+      "tests": {
+        "where": "Across every part",
+        "title": "Tested at each edge",
+        "body": "42 tests, each part checked at its own edge. Where it matters, they run against a real queue or database in a throwaway container.",
+        "unit": "tests",
+        "parts": [
+          {
+            "name": "Screen",
+            "icon": "i-lucide-monitor",
+            "count": 19,
+            "kinds": [
+              "Written as actions and questions",
+              "Live updates, with a stand-in for SignalR"
+            ]
+          },
+          {
+            "name": "API",
+            "icon": "i-lucide-server",
+            "count": 13,
+            "kinds": [
+              "Queues to a real RabbitMQ in a container",
+              "Its read-only database refuses writes"
+            ]
+          },
+          {
+            "name": "Pipelines",
+            "icon": "i-lucide-list-checks",
+            "count": 7,
+            "kinds": [
+              "Each rule a message is checked against"
+            ]
+          },
+          {
+            "name": "Worker",
+            "icon": "i-lucide-cog",
+            "count": 3,
+            "kinds": [
+              "Saves to a real PostgreSQL in a container",
+              "Written as given, when, then"
+            ]
+          }
+        ]
+      }
+    },
+    "purposeTitle": "On purpose",
+    "chose": {
+      "title": "What I chose",
+      "choseLabel": "Chose",
+      "overLabel": "Instead of",
+      "whyLabel": "Why",
+      "items": [
+        {
+          "chose": "Changes run in the background; reads answer right away",
+          "over": "Every save waiting on the database",
+          "why": "Nobody waits on a change and reads stay fast. The screen can lag a moment behind, and that's accepted."
+        },
+        {
+          "chose": "Message pipelines I built by hand",
+          "over": "NServiceBus or MassTransit",
+          "why": "Every step a message takes stays visible. I'd worked on NServiceBus, so this was a choice, not a gap."
+        },
+        {
+          "chose": "After a live update, the screen reads the list again",
+          "over": "Patching the list from the update itself",
+          "why": "The list always comes from the API, so there's one source of truth and the screen never shows a guess."
+        },
+        {
+          "chose": "Tests at each service's edge",
+          "over": "Relying on end-to-end tests",
+          "why": "Each test proves one job: what the API queues, what the worker saves, what the screen shows."
+        }
+      ]
+    },
+    "leftOut": {
+      "title": "What I left out, until it's needed",
+      "items": [
+        {
+          "icon": "i-lucide-workflow",
+          "what": "Sagas and distributed transactions",
+          "why": "They're costly, and worth it only when a problem demands them."
+        },
+        {
+          "icon": "i-lucide-database",
+          "what": "A second database just for reads",
+          "why": "More moving parts without making it clearer. One database with separate read and write access keeps the boundary."
+        }
+      ]
+    },
+    "next": "Next in line: retries, a dead-letter queue, and handling a repeated message safely.",
+    "lesson": "The point wasn't complexity. It was keeping each part to one job, and being able to see every message move between them.",
+    "link": {
+      "label": "See the code on GitHub",
+      "href": "https://github.com/TravisNickels/ClientManagerDemo"
+    }
+  },
   "stack": [
     "C#",
     ".NET 9",
@@ -21,14 +315,5 @@
     "RabbitMQ",
     "PostgreSQL",
     "SignalR"
-  ],
-  "diagram": "",
-  "mermaidDiagram": "diagrams/clientmanagerdemo.mmd",
-  "mermaidTitle": "Client Manager Communication Flow",
-  "artifacts": [
-    {
-      "label": "GitHub repo",
-      "link": "https://github.com/TravisNickels/ClientManagerDemo"
-    }
   ]
 }

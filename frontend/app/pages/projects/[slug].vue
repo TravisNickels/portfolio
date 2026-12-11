@@ -18,7 +18,14 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="space-y-12">
+  <!-- A project with a `story`, `deviceStory`, `flowStory`, `mapStory` or `weekStory` is told as a picture; the rest keep the written layout. -->
+  <ProjectStory v-if="project.story" :title="project.title" :story="project.story" :stack="project.stack" />
+  <ProjectDeviceStory v-else-if="project.deviceStory" :title="project.title" :story="project.deviceStory" :stack="project.stack" />
+  <ProjectFlowStory v-else-if="project.flowStory" :title="project.title" :story="project.flowStory" :stack="project.stack" />
+  <ProjectMapStory v-else-if="project.mapStory" :title="project.title" :story="project.mapStory" :stack="project.stack" />
+  <ProjectWeekStory v-else-if="project.weekStory" :title="project.title" :story="project.weekStory" :stack="project.stack" />
+
+  <div v-else class="space-y-12">
     <div>
       <NuxtLink to="/projects" class="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent">
         <span aria-hidden="true">&larr;</span>
