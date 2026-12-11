@@ -28,7 +28,7 @@ const skills = [
   { group: 'ML & Computer Vision', items: ['Python', 'YOLOv8', 'TensorFlow Lite', 'On-device inference', 'Training pipelines'] },
   {
     group: 'Software Engineering',
-    items: ['C#, .NET Core', 'TypeScript', 'Vue 3 / Nuxt', 'React Native', 'Distributed systems', 'NServiceBus', 'RabbitMQ', 'GraphQL'],
+    items: ['C#, .NET Core', 'TypeScript', 'Vue 3 / Nuxt', 'Distributed systems', 'NServiceBus', 'RabbitMQ', 'GraphQL'],
   },
   { group: 'Data & Cloud', items: ['PostgreSQL / SQL', 'Supabase', 'Cloudflare Workers', 'Azure Functions', 'Azure Service Bus', 'Observability'] },
 ]
