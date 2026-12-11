@@ -43,8 +43,8 @@ const principles = [
     body: 'If a rule can be checked mechanically, plain code enforces it every time. AI goes where judgment is needed, the agent itself gets tests that fail when a prompt change breaks it, and a person stays accountable for what ships.',
   },
   {
-    title: 'Architecture is a cost decision',
-    body: "Running ML on-device rather than in the cloud wasn't a technical preference. It holds infrastructure near zero as usage scales. Every significant technical choice has a line item attached to it.",
+    title: 'Spend when the need is real',
+    body: "Every technical choice has a line item. I work out what it will cost as use grows, and I don't pay for a service until there's a real use for it. When there is, I buy it.",
   },
   {
     title: "Build what's differentiating, buy what's table stakes",

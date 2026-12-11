@@ -15,7 +15,7 @@
         status and budget reviews with the executive team, all under HIPAA and Sarbanes-Oxley, where being able to show your work matters as much as
         doing it. One of the first things I built was a bad debt tracker. Every hospital's CFO spent days on weekly and monthly bad debt reports for
         the central business office; once I'd mapped where each number came from and automated the gathering, a report took under an hour. Later I mapped how projects, change requests, procurement and downtime actually moved across the six facilities, and built the platform
-        that took them off paper and email. I learned early that most technology decisions are really business decisions wearing a costume.
+        that took them off paper and email. I learned early that most technology decisions are really business decisions in disguise.
       </p>
 
       <p>
@@ -39,9 +39,9 @@
       </p>
 
       <p>
-        The thread running through all of it is that I architect for near-zero marginal cost. Running inference on the device instead of in the cloud,
-        or building on edge infrastructure instead of servers, keeps infrastructure spend flat as usage grows. For an early-stage company that is not
-        a technical preference. It is runway.
+        The thread running through all of it: money goes where the work needs it, when it needs it. I don't pay for a service before there's a real
+        use for it, and when the use arrives, I buy it. Before choosing how something is built, I work out what it will cost as use grows. For an
+        early-stage company proving an idea, that meant running the vision model on the phone, so each scan cost nothing extra.
       </p>
     </div>
 
