@@ -20,16 +20,16 @@ useHead({
   },
 })
 
-const title = 'Travis Nickels - Applied AI & Technology Leader'
+const title = 'Travis Nickels - Applied AI & Workflow Consultant'
 const description =
-  'Applied AI and technology leader. Agentic AI with evals and guardrails, on twenty years of hospital IT delivery, distributed systems and end-to-end products.'
+  'Applied AI and workflow consultant. I map how work really runs, then find where AI, a plain rule or a better process improves it. Twenty years in hospital IT and software.'
 
 const site = 'https://travisnickels.github.io/portfolio'
 
 // Social platforms cache preview images by URL, so replacing the card means
 // a new filename rather than overwriting the old one.
 const ogImage = `${site}/og-applied-ai-2026.png`
-const ogImageAlt = 'Travis Nickels, applied AI and technology leader. I build applied AI that holds up in real work.'
+const ogImageAlt = 'Travis Nickels, applied AI and workflow consultant. I build applied AI that holds up in real work.'
 
 useSeoMeta({
   title,
