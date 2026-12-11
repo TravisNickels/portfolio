@@ -2,19 +2,19 @@
   "slug": "agenticaipractice",
   "title": "Agentic AI Engineering Practice",
   "card": {
-    "summary": "I turned how I build software into a system an AI follows, with guardrails, tests, and a person approving everything that ships.",
-    "stats": [0, 1]
+    "summary": "I mapped how my own business runs, from client discovery to code review, then decided which steps an AI does, which stay plain rules, and which I sign off.",
+    "stats": [2, 1]
   },
   "story": {
     "kind": "Claude Code plugin",
-    "hook": "I turned how I build software into a system an AI follows, with guardrails, tests, and a person approving everything that ships.",
+    "hook": "I mapped how my own business runs, from client discovery to code review, then decided which steps an AI does, which stay plain rules, and which I sign off. Its written rules keep real client names out of the code and keep passwords and keys from ever passing through the AI.",
     "stats": [
       { "value": "21", "label": "workflows the AI follows" },
       { "value": "28", "label": "evaluations that test the AI itself" },
-      { "value": "~950", "label": "commits in its first two months" },
+      { "value": "~950", "label": "commits in two months, rebuilding a team platform with it" },
       { "value": "360+", "label": "test files so far" }
     ],
-    "statsNote": "The last two are from a team platform I'm rebuilding with it, still in progress.",
+    "statsNote": "The last two are from that platform, still in progress.",
     "steps": [
       { "name": "Ask", "icon": "i-lucide-message-square-text", "text": "A request in plain English.", "owner": "me" },
       { "name": "Plan", "icon": "i-lucide-list-checks", "text": "It picks one of 21 written workflows.", "owner": "ai" },
@@ -22,7 +22,7 @@
       {
         "name": "Check",
         "icon": "i-lucide-shield-check",
-        "text": "Code guardrails and AI reviewers check the work. Risky changes add a security review.",
+        "text": "Code guardrails and AI reviewers check the work. Changes that touch sign-in, permissions or personal data add a security review.",
         "owner": "code"
       },
       { "name": "Approve", "icon": "i-lucide-user-check", "text": "I approve it in HQ, the planning app I built on GitHub.", "owner": "me" },
@@ -67,7 +67,7 @@
         { "icon": "i-lucide-badge-check", "text": "Caught there, or it counts as missed" }
       ]
     },
-    "lesson": "The value isn't a clever prompt. It's a written process, guardrails in plain code, and testing the AI like any other system."
+    "lesson": "The value isn't a clever prompt. It's responsible AI in practice: a written process, guardrails in plain code, and testing the AI like any other system."
   },
   "stack": [
     "Claude Code",
@@ -76,6 +76,7 @@
     "Subagents",
     "Hooks",
     "LLM evals",
+    "Responsible AI",
     "Nuxt 4",
     "Cloudflare Workers",
     "PostgreSQL",
