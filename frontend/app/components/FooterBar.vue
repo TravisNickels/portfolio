@@ -3,7 +3,7 @@ const year = new Date().getFullYear()
 
 const nav = [
   { label: 'Projects', to: '/projects' },
-  { label: 'Impact', to: '/impact' },
+  { label: 'Open source', to: '/open-source' },
   { label: 'Resume', to: '/resume' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },

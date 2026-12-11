@@ -11,15 +11,10 @@ const categories = [rabbitmq, testing, research, documentation, design]
 <template>
   <div class="space-y-12">
     <SectionHeader
-      eyebrow="Track record"
-      title="Impact"
-      subtitle="Selected contributions demonstrating long-term reliability, clarity, and stewardship across distributed systems and tooling."
+      eyebrow="Public work"
+      title="Open source"
+      subtitle="From four years as a software engineer at Particular Software: pull requests, releases, samples and docs anyone can open."
     />
-
-    <p class="max-w-3xl text-lg leading-relaxed">
-      This page highlights the work that improved platform reliability, test architecture, developer experience, and overall product health beyond
-      discrete projects.
-    </p>
 
     <div class="grid gap-6 lg:grid-cols-2">
       <ImpactCategory v-for="c in categories" :key="c.title" v-bind="c" />

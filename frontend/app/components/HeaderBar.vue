@@ -5,7 +5,7 @@ const items = ref<NavigationMenuItem[][]>([
   [
     { label: 'Home', to: '/' },
     { label: 'Projects', to: '/projects' },
-    { label: 'Impact', to: '/impact' },
+    { label: 'Open source', to: '/open-source' },
     { label: 'Resume', to: '/resume' },
     { label: 'Contact', to: '/contact' },
     { label: 'About', to: '/about' },
