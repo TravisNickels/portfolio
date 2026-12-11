@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ProjectCardItem } from '~/components/ProjectGrid.vue'
+import type { ProjectCardItem } from '~/components/ProjectList.vue'
 import agenticAiPractice from '~/content/projects/agenticaipractice.json'
 import projectTracker from '~/content/projects/multifacilityprojecttracker.json'
 import erPhysicianBilling from '~/content/projects/erphysicianbilling.json'
@@ -46,7 +46,7 @@ const projects = [
   toCard(badDebtTracker),
   toCard(creadorasDeExito),
   toCard(onDeviceVision),
-  toCard(clientManager),
+  toCard(clientManager, 'muted'),
 ]
 </script>
 
@@ -58,6 +58,6 @@ const projects = [
       subtitle="The AI system I work with first, then the systems I built for hospitals, teams and clients, then a practice project."
     />
 
-    <ProjectGrid :items="projects" />
+    <ProjectList :items="projects" />
   </div>
 </template>
