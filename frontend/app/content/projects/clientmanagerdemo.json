@@ -2,12 +2,12 @@
   "slug": "clientmanagerdemo",
   "title": "Client Manager Demo",
   "card": {
-    "summary": "A small app I built to prove I could make a distributed system work right.",
+    "summary": "A distributed system I built from scratch: a queue, a background worker, and live updates on every open screen.",
     "stats": [0, 2]
   },
   "flowStory": {
     "kind": "Practice project · Not a shipped product",
-    "hook": "A small app I built to prove I could make a distributed system work right. A change goes through a queue to a background worker, and every open screen updates itself when it's done.",
+    "hook": "A distributed system I built from scratch. A change goes through a queue to a background worker, and every open screen updates itself when it's done.",
     "stats": [
       {
         "value": "426",

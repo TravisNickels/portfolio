@@ -30,7 +30,7 @@
       { "icon": "i-lucide-sliders-horizontal", "title": "Tunable without a release", "text": "Experts adjust the model for every user at once." },
       { "icon": "i-lucide-package", "title": "Bought what was already solved", "text": "Off-the-shelf training tools and a public dataset, its non-commercial license flagged for replacement before launch." }
     ],
-    "outcome": "A working product in under a month, with an infrastructure bill that doesn't grow with adoption, delivered with the market and competitive analysis for the executives."
+    "outcome": "A working product in under a month, with an infrastructure bill that doesn't grow with adoption, delivered with the market and competitive analysis presented to the company's board."
   },
   "stack": [
     "React Native",

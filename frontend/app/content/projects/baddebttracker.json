@@ -45,12 +45,12 @@
     ],
     "builtTitle": "How it was built",
     "built": [
-      "Macro Express and Monarch, a report-mining tool, to pull the data warehouse's aging report into SQL Server",
+      "Macro Express, an RPA tool, and Monarch, a report-mining tool, to pull the data warehouse's aging report into SQL Server",
       "A form for each CFO's budget and percentages: first a desktop program, moved to the web in a weekend so an update no longer meant reinstalling it on every CFO's PC",
       "The projection in .NET: balances by days unpaid, each financial class's percentage, against budget and reserves",
       "DevExpress reports for the weekly and monthly reports to the central business office"
     ],
-    "lesson": "I'm not a finance person, and didn't need to be. I needed to know where each number came from, who had to supply it, and what the director needed to decide. The rest was gathering, and gathering is what automation is for."
+    "lesson": "I learned the finance by mapping it: where each number came from, who had to supply it, and what the director needed to decide. The rest was gathering, and gathering is what automation is for."
   },
-  "stack": ["Macro Express", "Monarch", "SQL Server", ".NET", "DevExpress Reports"]
+  "stack": ["Macro Express (RPA)", "Monarch", "SQL Server", ".NET", "DevExpress Reports"]
 }

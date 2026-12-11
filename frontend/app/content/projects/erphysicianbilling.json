@@ -44,7 +44,7 @@
     ],
     "builtTitle": "How it was built",
     "built": [
-      "Macro Express working the document imaging website the way a person would, saving its place so it could pick up after a crash",
+      "Macro Express, an RPA tool, working the document imaging website the way a person would, saving its place so it could pick up after a crash",
       "Monarch and Access to read the nightly reports and track which visits were still unsent",
       "A check of every chart's text for its three required documents",
       "Encrypted files sent by FTP with a log, the password changed every 90 days and sent to the billing company automatically",
@@ -52,5 +52,5 @@
     ],
     "lesson": "The hard part wasn't moving the charts. It was deciding what a complete chart is, and what happens when one isn't. Once that was written down, the night's work could run itself, and people handled only the exceptions."
   },
-  "stack": ["Macro Express", "Monarch", "Microsoft Access", "VBA", "FTP"]
+  "stack": ["Macro Express (RPA)", "Monarch", "Microsoft Access", "VBA", "FTP"]
 }
