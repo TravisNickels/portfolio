@@ -47,8 +47,8 @@ const principles = [
     body: "Every technical choice has a line item. I work out what it will cost as use grows, and I don't pay for a service until there's a real use for it. When there is, I buy it.",
   },
   {
-    title: "Build what's differentiating, buy what's table stakes",
-    body: "Never build auth. Never build an annotation tool. Spend engineering time on the thing competitors can't copy.",
+    title: 'Build or buy, weighed each time',
+    body: "Standard pieces like sign-in are usually worth buying, so engineering time goes to what competitors can't copy. Usually, not always: when a bought service costs more in money and hassle than building it, I build it. AI has made that happen more often than it used to.",
   },
   {
     title: 'Ship the piece that stands alone first',
