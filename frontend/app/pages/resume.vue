@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const baseUrl = useRuntimeConfig().app.baseURL
-const pdfPath = baseUrl + 'resume/TravisNickels_TechnologyLeader_2026.pdf'
+const pdfPath = baseUrl + 'resume/TravisNickels_Resume_2026.pdf'
 </script>
 
 <template>
@@ -16,8 +16,9 @@ const pdfPath = baseUrl + 'resume/TravisNickels_TechnologyLeader_2026.pdf'
         <div class="surface-card p-6">
           <p class="eyebrow mb-3 text-accent">Quick summary</p>
           <p class="leading-relaxed">
-            Applied AI and technology leader with twenty years across regulated healthcare IT, distributed systems engineering, and end-to-end product
-            ownership. My own practice runs on an agentic AI system I built, with evaluations, guardrails, and a person approving everything that ships.
+            Applied AI and workflow consultant with twenty years across regulated healthcare IT and software engineering. I map how work really runs,
+            then decide where AI, a plain rule or a better process improves it. My own practice runs on an agentic AI system I built, with evaluations,
+            guardrails, and a person approving everything that ships.
           </p>
         </div>
 

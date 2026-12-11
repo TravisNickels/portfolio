@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const baseUrl = useRuntimeConfig().app.baseURL
-const pdfPath = baseUrl + 'resume/TravisNickels_TechnologyLeader_2026.pdf'
+const pdfPath = baseUrl + 'resume/TravisNickels_Resume_2026.pdf'
 </script>
 
 <template>

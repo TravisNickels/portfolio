@@ -1,6 +1,6 @@
 # Travis Nickels – Portfolio
 
-Applied AI and technology leader with twenty years across regulated healthcare IT, distributed systems engineering, and end-to-end product ownership. Portfolio site built with Nuxt 4 and deployed to GitHub Pages.
+Applied AI and workflow consultant with twenty years across regulated healthcare IT and software engineering. Portfolio site built with Nuxt 4 and deployed to GitHub Pages.
 
 ## Internal Automation Tools
 

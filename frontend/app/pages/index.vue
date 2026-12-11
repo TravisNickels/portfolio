@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const baseUrl = useRuntimeConfig().app.baseURL
-const pdfPath = baseUrl + 'resume/TravisNickels_TechnologyLeader_2026.pdf'
+const pdfPath = baseUrl + 'resume/TravisNickels_Resume_2026.pdf'
 
 const skills = [
   {
@@ -66,7 +66,7 @@ const principles = [
     <!-- Hero -->
     <section class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
-        <p class="eyebrow text-accent">Applied AI &amp; technology leader</p>
+        <p class="eyebrow text-accent">Applied AI &amp; workflow consultant</p>
 
         <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">Travis Nickels</h1>
 
