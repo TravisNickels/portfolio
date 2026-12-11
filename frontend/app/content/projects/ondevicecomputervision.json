@@ -1,8 +1,10 @@
 {
   "slug": "ondevicecomputervision",
   "title": "On-Device Computer Vision Platform",
-  "tagline": "Client confidential · Concept to working product in under a month",
-  "description": "Built a cross-platform mobile application with a complete on-device machine learning pipeline for image-based analysis. Trained a custom object detection model, exported it to run entirely on the device, and integrated it into a guided capture workflow: no server, no per-use compute cost, and no user data leaving the phone.",
+  "card": {
+    "summary": "A phone app that finds what it's trained to look for in a photo. The model runs on the phone itself.",
+    "stats": [0, 1]
+  },
   "deviceStory": {
     "kind": "Mobile app · Client confidential",
     "hook": "A phone app that finds what it's trained to look for in a photo. The model runs on the phone itself, so it needs no server and costs nothing per scan.",

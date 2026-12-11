@@ -1,8 +1,10 @@
 {
   "slug": "multifacilityprojecttracker",
   "title": "Multi-Facility Project Tracker",
-  "tagline": "Mapped how the work moved across six hospitals, then built one system to run it",
-  "description": "Mapped how projects, change requests, downtime notifications, and procurement approvals actually moved across six hospitals, then replaced the paper, email, and restrictive SharePoint workflows with one system. Weekly executive meetings dropped from an hour to under 30 minutes. Built as a custom internal platform with dashboards, automated risk and downtime alerts, and online forms.",
+  "card": {
+    "summary": "I mapped how projects, purchases and downtime notices moved across six hospitals, then built one system to run them.",
+    "stats": [2, 0]
+  },
   "mapStory": {
     "kind": "Internal platform · Six hospitals · Built alone",
     "hook": "Six hospitals ran their projects, purchases and downtime notices on paper, email, spreadsheets and SharePoint. I mapped how that work really moved, then built one system to run it, alongside running the projects.",

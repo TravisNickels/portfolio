@@ -1,8 +1,10 @@
 {
   "slug": "agenticaipractice",
   "title": "Agentic AI Engineering Practice",
-  "tagline": "Claude Code plugin · The workflows, guardrails and evals my own software practice runs on",
-  "description": "Designed and built the agentic AI system I run my software practice on: 21 skills that turn Claude into repeatable workflows for building features, fixing bugs, reviewing code and auditing sites, with specialized subagents, hard guardrails in code, an eval suite, and a person approving everything that ships.",
+  "card": {
+    "summary": "I turned how I build software into a system an AI follows, with guardrails, tests, and a person approving everything that ships.",
+    "stats": [0, 1]
+  },
   "story": {
     "kind": "Claude Code plugin",
     "hook": "I turned how I build software into a system an AI follows, with guardrails, tests, and a person approving everything that ships.",

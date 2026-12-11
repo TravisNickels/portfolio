@@ -1,16 +1,48 @@
 <script setup lang="ts">
-import onDeviceVision from '~/content/projects/ondevicecomputervision.json'
+import type { ProjectCardItem } from '~/components/ProjectGrid.vue'
 import agenticAiPractice from '~/content/projects/agenticaipractice.json'
-import creadorasDeExito from '~/content/projects/creadorasdeexito.json'
 import projectTracker from '~/content/projects/multifacilityprojecttracker.json'
+import creadorasDeExito from '~/content/projects/creadorasdeexito.json'
+import onDeviceVision from '~/content/projects/ondevicecomputervision.json'
 import clientManager from '~/content/projects/clientmanagerdemo.json'
 
+type Stat = { value: string; label: string }
+type Told = { kind: string; stats: Stat[] }
+
+// A project's card comes from its content file: `card.summary` is its line,
+// and `card.stats` picks which of its page's figures it shows, by position,
+// so each figure is written once.
+type Source = {
+  slug: string
+  title: string
+  card: { summary: string; stats: number[] }
+  story?: Told
+  deviceStory?: Told
+  flowStory?: Told
+  mapStory?: Told
+  weekStory?: Told
+}
+
+function toCard(p: Source, variant?: ProjectCardItem['variant']): ProjectCardItem {
+  const told = p.story ?? p.deviceStory ?? p.flowStory ?? p.mapStory ?? p.weekStory
+  return {
+    slug: p.slug,
+    title: p.title,
+    kind: told?.kind ?? '',
+    summary: p.card.summary,
+    stats: p.card.stats.map((i) => told?.stats[i]).filter((s): s is Stat => s !== undefined),
+    variant,
+  }
+}
+
+// The AI practice leads; the hospital work follows, the workflow mapping
+// first; a practice project closes the list.
 const projects = [
-  { ...agenticAiPractice, variant: 'featured' as const },
-  onDeviceVision,
-  creadorasDeExito,
-  projectTracker,
-  { ...clientManager, variant: 'muted' as const },
+  toCard(agenticAiPractice, 'featured'),
+  toCard(projectTracker),
+  toCard(creadorasDeExito),
+  toCard(onDeviceVision),
+  toCard(clientManager),
 ]
 </script>
 
@@ -19,7 +51,7 @@ const projects = [
     <SectionHeader
       eyebrow="Selected work"
       title="Projects"
-      subtitle="Applied AI first, then shipped products and the internal platforms behind them, then a reference implementation of the patterns underneath."
+      subtitle="The AI system I work with first, then the systems I built for hospitals, teams and clients, then a practice project."
     />
 
     <ProjectGrid :items="projects" />

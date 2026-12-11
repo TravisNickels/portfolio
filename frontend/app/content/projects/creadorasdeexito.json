@@ -1,8 +1,10 @@
 {
   "slug": "creadorasdeexito",
   "title": "Creadoras de Éxito",
-  "tagline": "Bilingual team platform. Sole developer and architect, concept to production.",
-  "description": "A Spanish and English portal where a direct-sales director runs her team's week: goals, check-ins, meetings and follow-up. Built and run alone, from architecture through production and ongoing operations.",
+  "card": {
+    "summary": "A portal where a direct-sales director runs her team's week, in Spanish and English. I built it alone and run it in production.",
+    "stats": [3, 0]
+  },
   "weekStory": {
     "kind": "Team platform · Spanish and English · Built alone",
     "hook": "A portal where a direct-sales director runs her team's week, in Spanish and English. I built it alone and run it in production. Since this page first went up in July, it has gained weekly check-ins, a rebuilt goals view, public pages that share well, and an hourly check on the calendar.",

@@ -1,8 +1,10 @@
 {
   "slug": "clientmanagerdemo",
   "title": "Client Manager Demo",
-  "tagline": "Reference implementation · Distributed system patterns, not a shipped product",
-  "description": "A reference implementation built to demonstrate distributed system patterns. ClientManagerDemo shows how a small system can behave like a real distributed workflow. The focus is on message flow, clear boundaries, and being able to see what the system is doing at each step. Commands, events, and processing responsibilities are kept separate, and the design highlights patterns that make larger systems predictable like context propagation, consistent routing, fault isolation, and real-time state updates pushed to the UI. It’s a simple project, but it demonstrates the kind of structure that keeps production systems reliable.",
+  "card": {
+    "summary": "A small app I built to prove I could make a distributed system work right.",
+    "stats": [0, 2]
+  },
   "flowStory": {
     "kind": "Practice project · Not a shipped product",
     "hook": "A small app I built to prove I could make a distributed system work right. A change goes through a queue to a background worker, and every open screen updates itself when it's done.",
