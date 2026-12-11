@@ -2,8 +2,8 @@
 // A project whose point is mapping how work really moved before building the
 // system to run it, told as a picture: the title and figures, one process as
 // a swimlane (who handles it, and where it gets sent back), what was mapped
-// and how it was built, the original maps, then the lesson. Used by a project
-// whose content has a `mapStory`.
+// and how it was built, the original maps where they survive, then the lesson.
+// Used by a project whose content has a `mapStory`.
 import SwimlaneDiagram from './SwimlaneDiagram.vue'
 
 interface MapStory {
@@ -18,9 +18,9 @@ interface MapStory {
   mapped: { name: string; what: string }[]
   builtTitle: string
   built: string[]
-  mapsTitle: string
+  mapsTitle?: string
   /** The original drawings, under public/; `alt` says what each shows. */
-  maps: { label: string; src: string; alt: string }[]
+  maps?: { label: string; src: string; alt: string }[]
   lesson: string
 }
 
@@ -43,7 +43,7 @@ const baseUrl = useRuntimeConfig().app.baseURL
       <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4">
         <div v-for="s in story.stats" :key="s.label" class="stat flex flex-col-reverse justify-end border-l-2 pl-4">
           <dt class="mt-1.5 text-[15px] leading-snug">{{ s.label }}</dt>
-          <dd class="text-3xl font-bold tracking-tight whitespace-nowrap text-ink sm:text-4xl">{{ s.value }}</dd>
+          <dd class="text-2xl font-bold tracking-tight whitespace-nowrap text-ink min-[400px]:text-3xl sm:text-4xl">{{ s.value }}</dd>
         </div>
       </dl>
     </section>
@@ -85,7 +85,7 @@ const baseUrl = useRuntimeConfig().app.baseURL
       </section>
     </div>
 
-    <section>
+    <section v-if="story.maps?.length">
       <h2 class="flex items-center gap-3 text-xl font-semibold tracking-tight">
         <span class="h-px w-6 bg-accent" aria-hidden="true" />
         {{ story.mapsTitle }}

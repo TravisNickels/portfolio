@@ -5,7 +5,8 @@
 // line to where it goes (the practice's diagram rule: red for a loop back).
 // One step can also drop to an aside, such as a return, in a band of its own.
 // Drawn from 1280px up, where its smallest words stay readable; below that,
-// the same steps as a list.
+// the same steps as a list. Never drawn larger than its own size, so a short
+// process keeps the same size of words as a long one.
 
 interface Swimlane {
   /** What the drawing shows, for anyone who can't see it. */
@@ -23,20 +24,24 @@ const props = defineProps<{ swimlane: Swimlane }>()
 
 // The drawing's grid, in viewBox units. Columns leave a clear gap between
 // steps, wider than an arrowhead, so every arrow reads as one.
-const TOP = 30 // room above the bands for a line back to the start
 const LANE = 86
 const NODE_W = 122
 const NODE_H = 46
 const COL = 154
 const X0 = 96 // the first step's centre, leaving a lead-in arrow
 
-const cx = (i: number) => X0 + i * COL
-const top = (lane: number) => TOP + lane * LANE
-const mid = (lane: number) => top(lane) + 52 // below the band's name
 const laneOf = (i: number) => props.swimlane.steps[i]!.lane
 
+// Room above the bands, only for a line back further than the band above,
+// which runs over every band.
+const TOP = computed(() => (props.swimlane.backs.some((b) => b.to !== 'aside' && laneOf(b.to) < laneOf(b.from) - 1) ? 30 : 0))
+
+const cx = (i: number) => X0 + i * COL
+const top = (lane: number) => TOP.value + lane * LANE
+const mid = (lane: number) => top(lane) + 52 // below the band's name
+
 const width = computed(() => cx(props.swimlane.steps.length - 1) + NODE_W / 2 + 10)
-const height = computed(() => TOP + props.swimlane.lanes.length * LANE)
+const height = computed(() => TOP.value + props.swimlane.lanes.length * LANE)
 
 /**
  * The normal path: into the first step, then from each step to the next. In
@@ -108,11 +113,14 @@ const saysFrom = (i: number) => props.swimlane.backs.filter((b) => b.from === i)
   <figure>
     <p class="flex flex-wrap gap-x-6 gap-y-1.5 text-[15px]">
       <span class="inline-flex items-center gap-2"><span class="key-go w-7" aria-hidden="true" />{{ swimlane.normal }}</span>
-      <span class="inline-flex items-center gap-2"><span class="key-back w-7" aria-hidden="true" />{{ swimlane.back }}</span>
+      <span v-if="swimlane.backs.length" class="inline-flex items-center gap-2">
+        <span class="key-back w-7" aria-hidden="true" />{{ swimlane.back }}
+      </span>
     </p>
 
     <svg
       class="mt-4 hidden h-auto w-full xl:block"
+      :style="{ maxWidth: `${width}px` }"
       :viewBox="`0 0 ${width} ${height}`"
       role="img"
       :aria-label="swimlane.description"
@@ -129,10 +137,6 @@ const saysFrom = (i: number) => props.swimlane.backs.filter((b) => b.from === i)
       <g v-for="(l, i) in swimlane.lanes" :key="i">
         <rect :class="i % 2 ? 'sl-band-alt' : 'sl-band'" x="0" :y="top(i)" :width="width" :height="LANE" />
         <line class="sl-sep" x1="0" :x2="width" :y1="top(i)" :y2="top(i)" />
-        <text x="10" :y="top(i) + 17">
-          <tspan class="sl-who">{{ l.name }}</tspan>
-          <tspan class="sl-role" dx="7">{{ l.role }}</tspan>
-        </text>
       </g>
       <line class="sl-sep" x1="0" :x2="width" :y1="height - 0.5" :y2="height - 0.5" />
 
@@ -142,6 +146,12 @@ const saysFrom = (i: number) => props.swimlane.backs.filter((b) => b.from === i)
         <path class="sl-back" :d="b.d" marker-end="url(#sl-back)" />
         <text class="sl-back-label" :x="b.lx" :y="b.ly" :text-anchor="b.anchor">{{ b.label }}</text>
       </g>
+
+      <!-- Each band's name, over any line that crosses it, haloed in its band's colour. -->
+      <text v-for="(l, i) in swimlane.lanes" :key="`name${i}`" :class="i % 2 ? 'sl-name-alt' : 'sl-name'" x="10" :y="top(i) + 17">
+        <tspan class="sl-who">{{ l.name }}</tspan>
+        <tspan class="sl-role" dx="7">{{ l.role }}</tspan>
+      </text>
 
       <g v-for="(s, i) in swimlane.steps" :key="`step${i}`">
         <rect :class="s.ask ? 'sl-ask' : 'sl-step'" :x="cx(i) - NODE_W / 2" :y="mid(s.lane) - NODE_H / 2" :width="NODE_W" :height="NODE_H" rx="8" />
@@ -196,6 +206,18 @@ const saysFrom = (i: number) => props.swimlane.backs.filter((b) => b.from === i)
 .sl-sep {
   stroke: var(--color-line);
   stroke-width: 1;
+}
+
+.sl-name,
+.sl-name-alt {
+  paint-order: stroke;
+  stroke: var(--color-card);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.sl-name-alt {
+  stroke: color-mix(in oklab, var(--color-muted) 5%, var(--color-card));
 }
 
 .sl-who {
