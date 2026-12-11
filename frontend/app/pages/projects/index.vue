@@ -2,6 +2,7 @@
 import type { ProjectCardItem } from '~/components/ProjectGrid.vue'
 import agenticAiPractice from '~/content/projects/agenticaipractice.json'
 import projectTracker from '~/content/projects/multifacilityprojecttracker.json'
+import erPhysicianBilling from '~/content/projects/erphysicianbilling.json'
 import badDebtTracker from '~/content/projects/baddebttracker.json'
 import creadorasDeExito from '~/content/projects/creadorasdeexito.json'
 import onDeviceVision from '~/content/projects/ondevicecomputervision.json'
@@ -41,6 +42,7 @@ function toCard(p: Source, variant?: ProjectCardItem['variant']): ProjectCardIte
 const projects = [
   toCard(agenticAiPractice, 'featured'),
   toCard(projectTracker),
+  toCard(erPhysicianBilling),
   toCard(badDebtTracker),
   toCard(creadorasDeExito),
   toCard(onDeviceVision),
