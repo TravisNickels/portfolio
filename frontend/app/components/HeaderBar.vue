@@ -25,6 +25,7 @@ const items = ref<NavigationMenuItem[][]>([
     </template>
     <template #right>
       <UNavigationMenu :items="items" variant="link" color="primary" highlight class="hidden md:flex" />
+      <SiteSearch />
       <UColorModeButton />
     </template>
     <template #body>
