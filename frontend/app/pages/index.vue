@@ -14,12 +14,24 @@ const skills = [
       'Prompt & context design',
       'Subagents',
       'LLM evals',
+      'Responsible AI',
       'Human-in-the-loop guardrails',
     ],
   },
   {
-    group: 'Process & Product',
-    items: ['Workflow mapping', 'Requirements', 'AI opportunity assessment', 'System design', 'Build vs. buy', 'Cost modeling', 'Executive reporting'],
+    group: 'Process & Finance',
+    items: [
+      'Workflow mapping',
+      'Requirements',
+      'AI opportunity assessment',
+      'Finance reporting',
+      'Billing automation',
+      'Reconciliation',
+      'RPA',
+      'Build vs. buy',
+      'Cost modeling',
+      'Executive reporting',
+    ],
   },
   {
     group: 'Testing & Quality',
@@ -28,7 +40,7 @@ const skills = [
   { group: 'ML & Computer Vision', items: ['Python', 'YOLOv8', 'TensorFlow Lite', 'On-device inference', 'Training pipelines'] },
   {
     group: 'Software Engineering',
-    items: ['C#, .NET Core', 'TypeScript', 'Vue 3 / Nuxt', 'Distributed systems', 'NServiceBus', 'RabbitMQ', 'GraphQL'],
+    items: ['C#, .NET Core', 'TypeScript', 'Vue 3 / Nuxt', 'System design', 'Distributed systems', 'NServiceBus', 'RabbitMQ', 'GraphQL'],
   },
   { group: 'Data & Cloud', items: ['PostgreSQL / SQL', 'Supabase', 'Cloudflare Workers', 'Azure Functions', 'Azure Service Bus', 'Observability'] },
 ]
@@ -56,7 +68,7 @@ const principles = [
   },
   {
     title: 'The hardest problems are at the seams',
-    body: 'Most technology organizations fail translating between science, engineering, and executive teams, not writing code. I treat that translation as part of the job.',
+    body: 'Most technology organizations fail translating between the people doing the work, technical teams and leadership, not writing code. At the hospitals that translation was my job, between clinical staff, technical teams and the executive team.',
   },
 ]
 </script>

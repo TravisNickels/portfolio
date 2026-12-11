@@ -13,12 +13,12 @@ const channels = [
 
 <template>
   <div class="space-y-12">
-    <SectionHeader title="Contact" subtitle="Getting in touch about roles, projects, or technical problems" />
+    <SectionHeader title="Contact" subtitle="Getting in touch about roles or projects" />
 
     <div class="max-w-3xl space-y-8">
       <p class="text-lg leading-relaxed">
-        Email is the easiest way to reach me. I am open to engineering roles and project work where clear thinking, system design, or workflow
-        automation can make a real difference.
+        Email is the easiest way to reach me. I'm looking for applied AI and workflow roles: mapping how work really runs, then deciding where AI, a
+        plain rule or a better process makes it run better.
       </p>
 
       <ul class="grid gap-4 sm:grid-cols-2">
@@ -40,8 +40,7 @@ const channels = [
       </ul>
 
       <p class="leading-relaxed text-muted">
-        If you are hiring or working through a technical challenge and want someone who brings clarity, steady problem solving, and a focus on
-        reliable systems, feel free to reach out.
+        If you're hiring for that, or have work that needs mapping before anyone builds anything, I'd be glad to hear from you.
       </p>
     </div>
   </div>
