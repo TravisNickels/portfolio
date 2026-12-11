@@ -3,21 +3,45 @@ const baseUrl = useRuntimeConfig().app.baseURL
 const pdfPath = baseUrl + 'resume/TravisNickels_TechnologyLeader_2026.pdf'
 
 const skills = [
-  { group: 'Product & Architecture', items: ['System design', 'Technical strategy', 'Build vs. buy', 'Cost modeling'] },
-  {
-    group: 'Backend & Distributed Systems',
-    items: ['C#, .NET Core', 'Distributed Systems', 'NServiceBus', 'RabbitMQ', 'ASB / Azure Functions', 'GraphQL'],
-  },
-  { group: 'Frontend & Mobile', items: ['Vue 3 / Nuxt', 'TypeScript', 'React Native', 'Expo'] },
-  { group: 'ML & Data', items: ['Python', 'YOLOv8', 'TensorFlow Lite', 'Computer vision', 'Training pipelines'] },
   {
     group: 'Generative AI',
-    items: ['Claude Code', 'Agentic workflows', 'Prompt & context design', 'Subagents', 'LLM evals', 'Human-in-the-loop guardrails'],
+    items: [
+      'Claude Code',
+      'ChatGPT',
+      'GitHub Copilot',
+      'Claude in Microsoft Office',
+      'Agentic workflows',
+      'Prompt & context design',
+      'Subagents',
+      'LLM evals',
+      'Human-in-the-loop guardrails',
+    ],
   },
-  { group: 'Cloud & Infrastructure', items: ['PostgreSQL / SQL', 'Supabase', 'CI/CD', 'Observability', 'BDD'] },
+  {
+    group: 'Process & Product',
+    items: ['Workflow mapping', 'Requirements', 'AI opportunity assessment', 'System design', 'Build vs. buy', 'Cost modeling', 'Executive reporting'],
+  },
+  {
+    group: 'Testing & Quality',
+    items: ['Playwright', 'BDD (Given / When / Then)', 'Vitest', 'Testing Library', 'Mock Service Worker', 'Fault injection', 'CI/CD'],
+  },
+  { group: 'ML & Computer Vision', items: ['Python', 'YOLOv8', 'TensorFlow Lite', 'On-device inference', 'Training pipelines'] },
+  {
+    group: 'Software Engineering',
+    items: ['C#, .NET Core', 'TypeScript', 'Vue 3 / Nuxt', 'React Native', 'Distributed systems', 'NServiceBus', 'RabbitMQ', 'GraphQL'],
+  },
+  { group: 'Data & Cloud', items: ['PostgreSQL / SQL', 'Supabase', 'Cloudflare Workers', 'Azure Functions', 'Azure Service Bus', 'Observability'] },
 ]
 
 const principles = [
+  {
+    title: 'Map the work before automating it',
+    body: 'Before deciding what AI should do, I map how the work actually happens, exceptions included. At the hospitals, mapping how projects, procurement and downtime moved across six facilities is what let one system replace the paper, email and spreadsheets.',
+  },
+  {
+    title: 'Rules in code, judgment in AI',
+    body: 'If a rule can be checked mechanically, plain code enforces it every time. AI goes where judgment is needed, the agent itself gets tests that fail when a prompt change breaks it, and a person stays accountable for what ships.',
+  },
   {
     title: 'Architecture is a cost decision',
     body: "Running ML on-device rather than in the cloud wasn't a technical preference. It holds infrastructure near zero as usage scales. Every significant technical choice has a line item attached to it.",
@@ -42,17 +66,18 @@ const principles = [
     <!-- Hero -->
     <section class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
-        <p class="eyebrow text-accent">Technology leader</p>
+        <p class="eyebrow text-accent">Applied AI &amp; technology leader</p>
 
         <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">Travis Nickels</h1>
 
-        <p class="mt-4 max-w-xl text-xl leading-snug text-muted sm:text-2xl">I turn ambiguous problems into products that ship.</p>
+        <p class="mt-4 max-w-xl text-xl leading-snug text-muted sm:text-2xl">I build applied AI that holds up in real work.</p>
 
         <p class="mt-7 max-w-2xl text-[17px] leading-relaxed">
-          Thirteen years running technology delivery for a six-hospital system, where I also built the internal tools the department ran on. Four
-          years engineering distributed systems after that. Now I build products end to end for early-stage companies, most recently a detection
-          prototype and the market analysis that went to its board. Regulated healthcare taught me that what a product tells a customer has to be
-          something the organization can defend. I architect for near-zero marginal cost, because a dollar of infrastructure is a dollar of runway.
+          My own software practice runs on an agentic AI system I designed: workflows the model follows, evaluations that test the agent itself,
+          guardrails in plain code, and a person approving everything that ships. Before that, thirteen years running technology delivery for a
+          six-hospital system under HIPAA and Sarbanes-Oxley, where I mapped how the work really happened and built the tools its executives ran on,
+          then four years engineering distributed systems. Regulated healthcare taught me that what a system tells people has to be something the
+          organization can defend. AI raises that bar.
         </p>
 
         <div class="mt-9 flex flex-wrap gap-3">
@@ -80,8 +105,9 @@ const principles = [
       <div class="grid gap-4 pl-3 sm:grid-cols-[7rem_1fr] sm:gap-8 sm:pl-4">
         <p class="eyebrow pt-1.5 text-accent">Currently</p>
         <p class="max-w-3xl text-lg leading-relaxed">
-          Building the technology function at an early-stage company: product architecture, machine learning pipeline, data infrastructure, and the
-          multi-year technical roadmap. Interested in technology leadership roles where the hard part is deciding what to build, not just building it.
+          Running my software practice on the agentic AI system I built, and still the engineer behind an early-stage computer vision product, under
+          NDA. Looking for applied AI roles: finding where AI genuinely improves a team's work, building it so people can trust it, and testing it like
+          any other system.
         </p>
       </div>
     </section>

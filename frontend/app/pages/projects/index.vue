@@ -6,8 +6,8 @@ import projectTracker from '~/content/projects/multifacilityprojecttracker.json'
 import clientManager from '~/content/projects/clientmanagerdemo.json'
 
 const projects = [
-  { ...onDeviceVision, variant: 'featured' as const },
-  agenticAiPractice,
+  { ...agenticAiPractice, variant: 'featured' as const },
+  onDeviceVision,
   creadorasDeExito,
   projectTracker,
   { ...clientManager, variant: 'muted' as const },
@@ -19,7 +19,7 @@ const projects = [
     <SectionHeader
       eyebrow="Selected work"
       title="Projects"
-      subtitle="Shipped products first, then a reference implementation of the patterns underneath them."
+      subtitle="Applied AI first, then shipped products and the internal platforms behind them, then a reference implementation of the patterns underneath."
     />
 
     <ProjectGrid :items="projects" />

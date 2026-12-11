@@ -19,7 +19,7 @@ const items = ref<NavigationMenuItem[][]>([
       <NuxtLink to="/" class="group flex items-baseline gap-2 text-lg font-semibold tracking-tight">
         <span class="text-ink">Travis Nickels</span>
         <span class="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-muted transition-colors group-hover:text-accent sm:inline">
-          Technology leader
+          Applied AI
         </span>
       </NuxtLink>
     </template>

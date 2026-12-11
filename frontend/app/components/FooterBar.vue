@@ -17,7 +17,7 @@ const nav = [
         <div class="max-w-sm">
           <p class="text-base font-semibold tracking-tight text-ink">Travis Nickels</p>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            Technology leader. Product architecture, on-device machine learning, distributed systems, and technical strategy.
+            Applied AI and technology leader. Agentic AI workflows, testing and evaluation, on-device machine learning, and distributed systems.
           </p>
         </div>
 

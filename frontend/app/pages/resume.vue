@@ -16,8 +16,8 @@ const pdfPath = baseUrl + 'resume/TravisNickels_TechnologyLeader_2026.pdf'
         <div class="surface-card p-6">
           <p class="eyebrow mb-3 text-accent">Quick summary</p>
           <p class="leading-relaxed">
-            Technology leader with twenty years across regulated healthcare IT, distributed systems engineering, and end-to-end product ownership. I
-            make architecture decisions with cost and business consequences in view.
+            Applied AI and technology leader with twenty years across regulated healthcare IT, distributed systems engineering, and end-to-end product
+            ownership. My own practice runs on an agentic AI system I built, with evaluations, guardrails, and a person approving everything that ships.
           </p>
         </div>
 

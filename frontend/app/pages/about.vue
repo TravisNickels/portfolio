@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-12">
-    <SectionHeader title="About" subtitle="How I think about systems, clarity, and solving hard problems" />
+    <SectionHeader title="About" subtitle="How I think about AI, systems, and solving hard problems" />
 
     <div class="max-w-3xl space-y-6 text-[17px] leading-relaxed">
       <p>
@@ -13,7 +13,9 @@
         I've spent about twenty years around technology, and the shape of the work has changed more than once. I started in hospital IT, where I ended
         up coordinating technology projects across six acute care facilities. That meant budgets, contractors, timelines, procurement, and regular
         status and budget reviews with the executive team, all under HIPAA and Sarbanes-Oxley, where being able to show your work matters as much as
-        doing it. I learned early that most technology decisions are really business decisions wearing a costume.
+        doing it. One of the first things I built was a bad debt tracker for the system's C-suite that the CFO at every hospital used to track and
+        report monthly bad debt. Later I mapped how projects, change requests, procurement and downtime actually moved across the six facilities, and built the platform
+        that took them off paper and email. I learned early that most technology decisions are really business decisions wearing a costume.
       </p>
 
       <p>
@@ -29,6 +31,14 @@
       </p>
 
       <p>
+        Today my own practice runs on an agentic AI system I built as a Claude Code plugin: workflows written down once for the model to follow,
+        guardrails in plain code wherever a rule is enough, evaluations that test the agent itself, and a person approving everything that ships. I've
+        also used ChatGPT, GitHub Copilot, and Claude in Microsoft Office in day-to-day work. What carries over to any team is that the value isn't in
+        a clever prompt. It comes from mapping the work first, deciding which steps need judgment and which need a rule, and testing the AI like any
+        other system.
+      </p>
+
+      <p>
         The thread running through all of it is that I architect for near-zero marginal cost. Running inference on the device instead of in the cloud,
         or building on edge infrastructure instead of servers, keeps infrastructure spend flat as usage grows. For an early-stage company that is not
         a technical preference. It is runway.
@@ -41,6 +51,14 @@
         What I'm good at
       </h2>
       <ul class="space-y-3 text-[17px] leading-relaxed">
+        <li class="flex gap-3">
+          <span class="mt-2.5 size-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          Finding where AI genuinely improves a team's work, and where a plain rule or a better process does the job instead
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2.5 size-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+          Testing software and AI so a regression fails a test, not the people who rely on it
+        </li>
         <li class="flex gap-3">
           <span class="mt-2.5 size-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
           Owning a product end to end, from architecture and infrastructure through the cost model and the case made to the people funding it
@@ -66,10 +84,10 @@
         What I'm looking for next
       </h2>
       <p class="text-[17px] leading-relaxed">
-        I'm looking for technology leadership roles where the difficult part is deciding what to build, and where someone needs to sit between the
-        science, the engineering, and the people paying for both. I work well independently and still want a small group of peers to think out loud
-        with. If you need someone who digs into the hard parts, makes systems understandable, and solves problems without unnecessary noise, that is
-        where I do my best work.
+        I'm looking for applied AI roles: finding where AI genuinely helps a team, building it so people can trust it, and testing it like any other
+        system. I'm most useful where someone needs to sit between the people doing the work, the engineering, and the leaders paying for both. I work
+        well independently and still want a small group of peers to think out loud with. If you need someone who digs into the hard parts, makes
+        systems understandable, and solves problems without unnecessary noise, that is where I do my best work.
       </p>
     </div>
 
