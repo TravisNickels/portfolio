@@ -1,0 +1,56 @@
+{
+  "slug": "baddebttracker",
+  "title": "Bad Debt Tracker",
+  "card": {
+    "summary": "I mapped how each hospital's CFO built their bad debt reports, then automated the gathering and the math, leaving them a short web form.",
+    "stats": [0, 1]
+  },
+  "mapStory": {
+    "kind": "Finance reporting · Hospital system",
+    "hook": "Every hospital's CFO owed the central business office a bad debt report each week and a full one each month, and putting them together took days. I mapped where every number came from, then automated the gathering and the math, so a CFO filled in only what they knew.",
+    "stats": [
+      { "value": "< 1 hour", "label": "for a CFO's report, down from days" },
+      { "value": "Weekly", "label": "and monthly reports to the central business office" },
+      { "value": "5", "label": "groups every account is sorted into, by how long it's gone unpaid" },
+      { "value": "1 weekend", "label": "to move it from a desktop program to the web" }
+    ],
+    "mapTitle": "One report, once it was built",
+    "mapLead": "Who does what for one weekly or monthly report with the tracker in place. Before it, the CFO gathered, entered and calculated everything by hand.",
+    "swimlane": {
+      "description": "A swimlane of one bad debt report with the tracker in place. The automation pulls the aging report from the data warehouse and sorts every account by how long it has gone unpaid. The hospital's CFO fills in a web form with their budget and percentages. The tracker projects bad debt against the budget and builds the weekly or monthly report. The director of the central business office reads it to judge the system's financial standing.",
+      "normal": "The report's path",
+      "back": "Sent back",
+      "lanes": [
+        { "name": "Automation", "role": "Macro Express, Monarch" },
+        { "name": "CFO", "role": "each hospital" },
+        { "name": "Tracker", "role": "web app" },
+        { "name": "CBO director", "role": "decides" }
+      ],
+      "steps": [
+        { "lane": 0, "title": "Pulls the report", "note": "data warehouse" },
+        { "lane": 0, "title": "Sorts accounts", "note": "by days unpaid" },
+        { "lane": 1, "title": "Fills the form", "note": "budget and rates" },
+        { "lane": 2, "title": "Does the math", "note": "against budget" },
+        { "lane": 2, "title": "Builds the report", "note": "weekly, monthly" },
+        { "lane": 3, "title": "Reads it", "note": "financial standing" }
+      ],
+      "backs": []
+    },
+    "mappedTitle": "What I mapped first",
+    "mapped": [
+      { "name": "Where the days went", "what": "Gathering numbers from other reports, entering them, and doing the math, all by hand." },
+      { "name": "Where each number came from", "what": "The data warehouse's aging report held most of them; only the budget and the percentages had to come from the CFO." },
+      { "name": "How the numbers were grouped", "what": "Every account by how long it had gone unpaid, from under 30 days to over 180, and by financial class." },
+      { "name": "What the director needed", "what": "Projected bad debt against the budget and the reserve accounts: over or under, each week and month." }
+    ],
+    "builtTitle": "How it was built",
+    "built": [
+      "Macro Express and Monarch, a report-mining tool, to pull the data warehouse's aging report into SQL Server",
+      "A form for each CFO's budget and percentages: first a desktop program, moved to the web in a weekend so an update no longer meant reinstalling it on every CFO's PC",
+      "The projection in .NET: balances by days unpaid, each financial class's percentage, against budget and reserves",
+      "DevExpress reports for the weekly and monthly reports to the central business office"
+    ],
+    "lesson": "I'm not a finance person, and didn't need to be. I needed to know where each number came from, who had to supply it, and what the director needed to decide. The rest was gathering, and gathering is what automation is for."
+  },
+  "stack": ["Macro Express", "Monarch", "SQL Server", ".NET", "DevExpress Reports"]
+}

@@ -13,8 +13,8 @@
         I've spent about twenty years around technology, and the shape of the work has changed more than once. I started in hospital IT, where I ended
         up coordinating technology projects across six acute care facilities. That meant budgets, contractors, timelines, procurement, and regular
         status and budget reviews with the executive team, all under HIPAA and Sarbanes-Oxley, where being able to show your work matters as much as
-        doing it. One of the first things I built was a bad debt tracker for the system's C-suite that the CFO at every hospital used to track and
-        report monthly bad debt. Later I mapped how projects, change requests, procurement and downtime actually moved across the six facilities, and built the platform
+        doing it. One of the first things I built was a bad debt tracker. Every hospital's CFO spent days on weekly and monthly bad debt reports for
+        the central business office; once I'd mapped where each number came from and automated the gathering, a report took under an hour. Later I mapped how projects, change requests, procurement and downtime actually moved across the six facilities, and built the platform
         that took them off paper and email. I learned early that most technology decisions are really business decisions wearing a costume.
       </p>
 
