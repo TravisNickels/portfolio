@@ -15,9 +15,7 @@
     "@iconify-json/lucide": "^1.2.74",
     "@iconify-json/simple-icons": "^1.2.59",
     "@nuxt/ui": "^4.2.1",
-    "mermaid": "^11.12.2",
-    "nuxt": "^4.2.2",
-    "svg-pan-zoom": "^3.6.2"
+    "nuxt": "^4.2.2"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.10.0",
