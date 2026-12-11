@@ -4,6 +4,7 @@ import agenticAiPractice from '~/content/projects/agenticaipractice.json'
 import projectTracker from '~/content/projects/multifacilityprojecttracker.json'
 import erPhysicianBilling from '~/content/projects/erphysicianbilling.json'
 import badDebtTracker from '~/content/projects/baddebttracker.json'
+import chargeReconciliation from '~/content/projects/dailychargereconciliation.json'
 import creadorasDeExito from '~/content/projects/creadorasdeexito.json'
 import onDeviceVision from '~/content/projects/ondevicecomputervision.json'
 import clientManager from '~/content/projects/clientmanagerdemo.json'
@@ -44,6 +45,7 @@ const projects = [
   toCard(projectTracker),
   toCard(erPhysicianBilling),
   toCard(badDebtTracker),
+  toCard(chargeReconciliation),
   toCard(creadorasDeExito),
   toCard(onDeviceVision),
   toCard(clientManager, 'muted'),
