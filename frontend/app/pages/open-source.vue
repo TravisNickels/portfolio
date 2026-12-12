@@ -3,9 +3,8 @@ import rabbitmq from '~/content/impact/rabbitmq.json'
 import testing from '~/content/impact/testarchitecture.json'
 import research from '~/content/impact/research.json'
 import documentation from '~/content/impact/documentation.json'
-import design from '~/content/impact/design.json'
 
-const categories = [rabbitmq, testing, research, documentation, design]
+const categories = [rabbitmq, testing, research, documentation]
 </script>
 
 <template>
