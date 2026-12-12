@@ -7,16 +7,16 @@
   },
   "weekStory": {
     "kind": "Team platform · Spanish and English · Built alone",
-    "hook": "A portal where a direct-sales director runs her team's week, in Spanish and English. I built it alone and run it in production. Since this page first went up in July, it has gained weekly check-ins, a rebuilt goals view, public pages that share well, and an hourly check on the calendar.",
+    "hook": "A portal where a direct-sales director runs her team's week, in Spanish and English. I built it alone and run it in production. Since this page first went up in July, it has gained weekly check-ins, a rebuilt goals view, public pages that share well, and a way for an admin to step in and fix a member's problem.",
     "loop": {
-      "description": "The director's week as a loop: goals, a weekly check-in, meetings kept in step with Google Calendar, follow-up with customers and new leads, and recognition in the team's feed, then round again.",
+      "description": "The director's week as a loop: goals, a weekly check-in, meetings with QR-code check-in, follow-up with customers and new leads, and recognition in the team's feed, then round again.",
       "centerLabel": "Every week",
       "center": "her team's rhythm",
       "again": "Then round again, every week",
       "stops": [
         { "name": "Goals", "icon": "i-lucide-target", "lines": ["targets for each cycle,", "and the pace to reach them"] },
         { "name": "Check-in", "icon": "i-lucide-circle-check", "lines": ["a short one each week,", "with progress you can see"] },
-        { "name": "Meetings", "icon": "i-lucide-calendar", "lines": ["kept in step with", "Google Calendar"] },
+        { "name": "Meetings", "icon": "i-lucide-calendar", "lines": ["checked in with", "a QR code"] },
         { "name": "Follow-up", "icon": "i-lucide-message-circle", "lines": ["customers and new leads,", "with a nudge when", "one waits too long"] },
         { "name": "Recognition", "icon": "i-lucide-award", "lines": ["celebrations and stories", "in the team's feed"] }
       ]
@@ -39,7 +39,7 @@
     "archTitle": "How it's built",
     "archLead": "Three repositories, joined by shared contracts, running on Cloudflare and Supabase.",
     "architecture": {
-      "description": "Architecture: people reach the portal on Cloudflare Pages through a Spanish and an English domain. The portal calls one Cloudflare Worker that holds the API and the scheduled jobs. The Worker uses Google Translation, Resend for email and Google Calendar, which also gets an hourly check from the scheduled jobs. Share cards run on a Worker of their own and images come through a cache. Everything is stored in Supabase. Shared contracts type the portal and the API when each builds.",
+      "description": "Architecture: people reach the portal on Cloudflare Pages through a Spanish and an English domain. The portal calls one Cloudflare Worker that holds the API and the scheduled jobs. The Worker uses Google Translation, and Resend for email, which the scheduled jobs also use to send reminders. Share cards run on a Worker of their own and images come through a cache. Everything is stored in Supabase. Shared contracts type the portal and the API when each builds.",
       "key": {
         "request": "Each request",
         "background": "Scheduled, in the background",
@@ -59,7 +59,6 @@
         { "id": "jobs", "x": 542, "y": 200, "w": 196, "h": 68, "title": "Scheduled jobs", "lines": ["every hour and every night,", "in the background"], "style": "background" },
         { "id": "translation", "x": 820, "y": 100, "w": 196, "h": 52, "title": "Google Translation", "lines": ["Spanish to English on save"] },
         { "id": "email", "x": 820, "y": 168, "w": 196, "h": 52, "title": "Resend", "lines": ["email"] },
-        { "id": "calendar", "x": 820, "y": 236, "w": 196, "h": 68, "title": "Google Calendar", "lines": ["push notices, and an", "hourly check behind them"] },
         { "id": "supabase", "x": 205, "y": 390, "w": 811, "h": 52, "title": "Supabase", "lines": ["Postgres with row-level security · sign-in · file storage"] }
       ],
       "links": [
@@ -68,8 +67,7 @@
         { "d": "M455 146H538", "kind": "request" },
         { "d": "M738 126H816", "kind": "request" },
         { "d": "M738 146H790V194H816", "kind": "request" },
-        { "d": "M738 166H780V246H816", "kind": "request" },
-        { "d": "M738 262H816", "kind": "background" },
+        { "d": "M738 234H804V210H816", "kind": "background" },
         { "d": "M640 328V386", "kind": "request" },
         { "d": "M255 256H231V386", "kind": "plain" },
         { "d": "M355 358V386", "kind": "plain" },
@@ -79,7 +77,7 @@
       "groups": [
         { "name": "Where people come in", "nodes": ["spanish", "english"] },
         { "name": "On Cloudflare", "nodes": ["portal", "cards", "media", "api", "jobs"] },
-        { "name": "Outside services", "nodes": ["translation", "email", "calendar"] },
+        { "name": "Outside services", "nodes": ["translation", "email"] },
         { "name": "Where it's kept", "nodes": ["supabase"] },
         { "name": "Shared when each side builds", "nodes": ["contracts"] }
       ]
@@ -87,8 +85,8 @@
     "decisionsTitle": "Decisions that mattered",
     "decisions": [
       {
-        "title": "A check behind every push",
-        "text": "Google's change notices can stop without an error. The portal also asks Google every hour, and says when the notices go quiet."
+        "title": "Every change says who made it",
+        "text": "An admin can step into a member's view to fix a problem for her. It starts read-only, and every change made that way records the admin who made it, so the history never passes an admin's edit off as the member's own."
       },
       {
         "title": "Guardrails after the incident",
@@ -113,7 +111,7 @@
       "text": "Since October I've been rebuilding the same idea from scratch as a product of its own: 947 commits so far.",
       "highlight": "947 commits so far"
     },
-    "lesson": "A system a team runs its week on has to fail loudly. The quiet failures, a dropped notice and a bundle too big to log, shaped this one most."
+    "lesson": "A system a team runs its week on has to be one they can trust. That meant failures that can't hide, and a record of who changed what."
   },
   "stack": [
     "Nuxt 4",
@@ -126,7 +124,6 @@
     "PostgreSQL",
     "ts-rest",
     "Zod",
-    "Google Calendar API",
     "Google Cloud Translation",
     "Resend",
     "Vitest",
