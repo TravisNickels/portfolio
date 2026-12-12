@@ -4,12 +4,6 @@
 
     <div class="max-w-3xl space-y-6 text-[17px] leading-relaxed">
       <p>
-        I like taking messy or ambiguous problems and turning them into things that ship. I think in terms of flows, boundaries, and long-term
-        correctness, and I am usually the person who can pull a tangled situation into a diagram that finally makes it click. I question my own
-        assumptions often, and I would rather reshape an idea early than force a design that does not hold up over time.
-      </p>
-
-      <p>
         I've spent more than twenty years in technology, and the shape of the work has changed more than once. I started in hospital IT, at a system
         that grew to six acute care hospitals, and one of the first things I built was a bad debt tracker. Every hospital's CFO spent days on weekly
         and monthly bad debt reports for the central business office; once I'd mapped where each number came from and automated the gathering, a
@@ -45,6 +39,12 @@
         The thread running through all of it: money goes where the work needs it, when it needs it. I don't pay for a service before there's a real
         use for it, and when the use arrives, I buy it. Before choosing how something is built, I work out what it will cost as use grows. For an
         early-stage company proving an idea, that meant running the vision model on the phone, so each scan cost nothing extra.
+      </p>
+
+      <p>
+        I like taking messy or ambiguous problems and turning them into things that ship. I think in terms of flows, boundaries, and long-term
+        correctness, and I am usually the person who can pull a tangled situation into a diagram that finally makes it click. I question my own
+        assumptions often, and I would rather reshape an idea early than force a design that does not hold up over time.
       </p>
     </div>
 
@@ -88,9 +88,8 @@
       </h2>
       <p class="text-[17px] leading-relaxed">
         I'm looking for applied AI roles: finding where AI genuinely helps a team, building it so people can trust it, and testing it like any other
-        system. I'm most useful where someone needs to sit between the people doing the work, the engineering, and the leaders paying for both. I work
-        well independently and still want a small group of peers to think out loud with. If you need someone who digs into the hard parts, makes
-        systems understandable, and solves problems without unnecessary noise, that is where I do my best work.
+        system. I work well independently and still want a small group of peers to think out loud with. I'm most useful where someone needs to sit
+        between the people doing the work, the engineering, and the leaders paying for both.
       </p>
     </div>
 

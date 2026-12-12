@@ -64,7 +64,7 @@ const principles = [
   },
   {
     title: 'Ship the piece that stands alone first',
-    body: 'On a recent project, the consumer-facing product was viable independent of the R&D-dependent features. That sequencing de-risks everything downstream.',
+    body: 'On a recent product, the app customers use worked on its own, without the features that depended on research. Building it first took the risk out of everything after it.',
   },
   {
     title: 'The hardest problems are at the seams',
@@ -86,10 +86,10 @@ const principles = [
 
         <p class="mt-7 max-w-2xl text-[17px] leading-relaxed">
           My own software practice runs on an agentic AI system I designed: workflows the model follows, evaluations that test the agent itself,
-          guardrails in plain code, and a person approving everything that ships. Before that, seventeen years with a six-hospital system under HIPAA
-          and Sarbanes-Oxley, where I automated its finance and billing work, mapped how the work really happened and built the tools its executives
-          ran on, then four years engineering distributed systems. Regulated healthcare taught me that what a system tells people has to be something
-          the organization can defend. AI raises that bar.
+          guardrails in plain code, and a person approving everything that ships. Before that, I spent seventeen years with a six-hospital system
+          under HIPAA and Sarbanes-Oxley. I automated its finance and billing work, mapped how the work really happened and built the tools its
+          executives ran on. Then I spent four years engineering distributed systems. Regulated healthcare taught me that what a system tells people
+          has to be something the organization can defend. AI raises that bar.
         </p>
 
         <div class="mt-9 flex flex-wrap gap-3">
